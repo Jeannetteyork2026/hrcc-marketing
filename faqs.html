@@ -276,7 +276,10 @@
   </style>
   <meta name="ga-id" content="G-9CXFF6HMVN" />
   <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
+    // Clarity and the Meta Pixel run on the live site only, and never in a browser opted out
+    // with ?notrack=1 or ?hrcc_internal=1 (the Google Analytics block at the top saves that choice).
+    window.hrccTrackOK = window.hrccTrackOK || function () { try { if (localStorage.getItem('hrcc_notrack') === '1' || localStorage.getItem('hrcc_internal') === '1') return false; } catch (e) {} return /(^|\.)hrcompliancecompass\.com$/.test(location.hostname); };
+    if (hrccTrackOK()) (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
@@ -284,6 +287,8 @@
   </script>
 <!-- Meta Pixel Code -->
 <script>
+window.hrccTrackOK = window.hrccTrackOK || function () { try { if (localStorage.getItem('hrcc_notrack') === '1' || localStorage.getItem('hrcc_internal') === '1') return false; } catch (e) {} return /(^|\.)hrcompliancecompass\.com$/.test(location.hostname); };
+if (hrccTrackOK()) {
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -294,6 +299,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1040310321899022');
 fbq('track', 'PageView');
+}
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1040310321899022&ev=PageView&noscript=1"
