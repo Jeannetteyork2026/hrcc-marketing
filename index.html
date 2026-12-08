@@ -75,6 +75,10 @@
 // Clarity and the Meta Pixel start after the page has loaded, so they
 // don't slow the first view on phones (PageSpeed, 2026-11-18).
 window.addEventListener("load", function () { setTimeout(function () {
+// Clarity and the Meta Pixel run on the live site only, and never in a browser opted out
+// with ?notrack=1 or ?hrcc_internal=1 (the Google Analytics block at the top saves that choice).
+window.hrccTrackOK = window.hrccTrackOK || function () { try { if (localStorage.getItem('hrcc_notrack') === '1' || localStorage.getItem('hrcc_internal') === '1') return false; } catch (e) {} return /(^|\.)hrcompliancecompass\.com$/.test(location.hostname); };
+if (!hrccTrackOK()) return;
 (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;

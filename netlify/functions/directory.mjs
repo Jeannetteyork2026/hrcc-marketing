@@ -14,6 +14,33 @@ export const SB_ANON =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsbW5ubXNyenR4dXdhd21na2tmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYyMjMwNjUsImV4cCI6MjA5MTc5OTA2NX0.OuCQgZQAinZDi3XHKZqrNBh3XplTuSEo7AsFCrhPZjk";
 export const SITE = "https://www.hrcompliancecompass.com";
 
+// Google Analytics block, the same as the head of index.html and every other page:
+// counts visits on the live site only, and never in a browser opted out with
+// ?notrack=1 or ?hrcc_internal=1 (=0 turns counting back on). String.raw keeps the
+// regex backslashes as written.
+const GA_HEAD = String.raw`<!-- Google Analytics 4 -->
+<script>
+  // Owner opt-out: open any page once with ?hrcc_internal=1 to stop this
+  // browser from being counted (?hrcc_internal=0 turns counting back on).
+  (function () {
+    try {
+      var q = location.search;
+      if (q.indexOf("hrcc_internal=1") > -1) localStorage.setItem("hrcc_internal", "1");
+      if (q.indexOf("hrcc_internal=0") > -1) localStorage.removeItem("hrcc_internal");
+      if (localStorage.getItem("hrcc_internal") === "1") window["ga-disable-G-9CXFF6HMVN"] = true;
+    } catch (e) {}
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9CXFF6HMVN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  // Live site and app only; ?notrack=1 turns tracking off in this browser (?notrack=0 back on).
+  (function(){var off=false;try{var q=location.search;if(/[?&]notrack=1\b/.test(q))localStorage.setItem('hrcc_notrack','1');if(/[?&]notrack=0\b/.test(q))localStorage.removeItem('hrcc_notrack');off=localStorage.getItem('hrcc_notrack')==='1';}catch(e){}if(!off&&/(^|\.)hrcompliancecompass\.com$/.test(location.hostname))gtag('config','G-9CXFF6HMVN');})();
+</script>
+<!-- End Google Analytics 4 -->`;
+
 export const STATES = {
   AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado",
   CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia",
@@ -282,8 +309,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : ""}
 <meta property="og:url" content="${esc(canonical)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/hrcc-icon-64.png">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9CXFF6HMVN"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9CXFF6HMVN');</script>
+${GA_HEAD}
 <style>
 :root{--ink:#0b0e14;--cream:#f3ede1;--cream-soft:#e8dfcf;--gold:#d4a154;--gold-light:#e6b86d;--serif:'Cormorant Garamond',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
