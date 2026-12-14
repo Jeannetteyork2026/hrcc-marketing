@@ -104,6 +104,13 @@ export default async (req) => {
   const parts = url.pathname.replace(/^\/directory\/?/, "").split("/").filter(Boolean);
   try {
     if (parts.length === 0) return await homePage(url);
+    // Old short-code links (/directory/pa/<slug>) go to the real address
+    // (/directory/pennsylvania/<slug>), so they never show up as 404s.
+    const short = parts[0].toUpperCase();
+    if (parts[0].length === 2 && STATES[short] && parts.length <= 2) {
+      const to = ["/directory", stateSlug(short), ...parts.slice(1)].join("/");
+      return new Response(null, { status: 301, headers: { Location: to } });
+    }
     const code = STATE_BY_SLUG[parts[0]];
     if (!code) return notFound();
     if (parts.length === 1) return await statePage(code);

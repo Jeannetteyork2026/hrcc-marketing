@@ -12,7 +12,9 @@
 /state-laws                                    /.netlify/functions/state-laws                         200
 /state-laws/*                                  /.netlify/functions/state-laws                         200
 /terms                                         /terms.html                                            200
-/about                                         /about.html                                            200
+# The About page was removed (2026-04-11); old links go to the homepage.
+/about                                         /                                                      301!
+/about.html                                    /                                                      301!
 /insights                                      /insights.html                                         200
 /insights/                                     /insights.html                                         200
 /insights/overtime-rule-landing.html           /insights/overtime-rule-rescinded-may-2026.html        301!
