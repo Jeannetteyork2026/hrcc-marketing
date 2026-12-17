@@ -4,8 +4,9 @@
 // (refreshes the static backup copy).
 import ExcelJS from "exceljs";
 
-// Public read-only key (same one the site already uses); row-level security
-// only lets it read published cards.
+// Public read-only key (same one the site already uses). It reads cards from
+// website_quick_ref, which holds only the published Quick Reference answers;
+// public.laws itself is locked to signed-in accounts.
 const SB_URL = "https://blmnnmsrztxuwawmgkkf.supabase.co";
 const SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsbW5ubXNyenR4dXdhd21na2tmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYyMjMwNjUsImV4cCI6MjA5MTc5OTA2NX0.OuCQgZQAinZDi3XHKZqrNBh3XplTuSEo7AsFCrhPZjk";
 const SITE = "https://www.hrcompliancecompass.com";
@@ -63,7 +64,7 @@ export async function loadData() {
   const keys = TOPICS.map((t) => t.key).join(",");
   const [states, laws] = await Promise.all([
     get("states?select=state_code,state_name,workers_comp_required,workers_comp_notes,at_will_state&state_code=neq.US&order=state_name"),
-    get(`laws?select=state_code,category_key,law_status,quick_ref_display_value,min_wage_rate,last_reviewed&category_key=in.(${keys})`),
+    get(`website_quick_ref?select=state_code,category_key,law_status,quick_ref_display_value,min_wage_rate,last_reviewed&category_key=in.(${keys})`),
   ]);
   if (states.length < 50 || laws.length < 200) throw new Error(`Too little data (${states.length} states, ${laws.length} cards)`);
   const byKey = new Map(laws.map((l) => [`${l.state_code}|${l.category_key}`, l]));
