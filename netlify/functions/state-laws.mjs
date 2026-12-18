@@ -30,8 +30,10 @@ const stateSlug = (code) => slugify(STATES[code]);
 async function cards(filter = "") {
   const keys = TOPICS.map((t) => t.key).join(",");
   const res = await fetch(
-    `${SB_URL}/rest/v1/laws?select=state_code,category_key,quick_ref_display_value,formal_name,sources,last_reviewed` +
-      `&is_published=is.true&law_status=eq.active&last_reviewed=not.is.null&category_key=in.(${keys})${filter}`,
+    // website_quick_ref holds only published cards for the 6 Quick Reference
+    // topics (public.laws itself is locked to signed-in accounts).
+    `${SB_URL}/rest/v1/website_quick_ref?select=state_code,category_key,quick_ref_display_value,formal_name,sources,last_reviewed` +
+      `&law_status=eq.active&last_reviewed=not.is.null&category_key=in.(${keys})${filter}`,
     { headers: { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` } },
   );
   if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
